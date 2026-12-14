@@ -16,8 +16,8 @@ android {
         minSdkVersion 24
         targetSdkVersion 37
         compileSdkVersion 36
-        versionCode 38
-        versionName "4.3.10"
+        versionCode 39
+        versionName "4.3.11"
     }
 
     buildTypes {
