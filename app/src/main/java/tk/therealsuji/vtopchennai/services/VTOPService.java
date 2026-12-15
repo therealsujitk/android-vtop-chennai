@@ -1263,12 +1263,26 @@ public class VTOPService extends Service {
                 "    success : function(res) {" +
                 "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
                 "        var table = doc.getElementById('getStudentDetails');" +
-                "        var headings = table.getElementsByTagName('th');" +
-                "        var courseTypeIndex, slotIndex, attendedIndex, totalIndex, percentageIndex;" +
-                "        for(var i = 0; i < headings.length; ++i) {" +
+                "        if (table === null) {" +
+                "            response.error_code = 1;" +
+                "            return;" +
+                "        }" +
+                /*
+                    VTOP renders the attendance table's header row with <td><b>..</b></td>
+                    inside <thead> rather than <th>, so headers are read from the header row
+                    directly and fall back to <th> for the older layout.
+                 */
+                "        var headerRow = table.querySelector('thead tr');" +
+                "        var headings = headerRow === null ? table.getElementsByTagName('th') : headerRow.querySelectorAll('th, td');" +
+                "        var courseTypeIndex, courseDetailIndex, classDetailIndex, slotIndex, attendedIndex, totalIndex, percentageIndex;" +
+                "        for (var i = 0; i < headings.length; ++i) {" +
                 "            var heading = headings[i].innerText.toLowerCase();" +
                 "            if (heading.includes('course') && heading.includes('type')) {" +
                 "                courseTypeIndex = i;" +
+                "            } else if (heading.includes('course') && heading.includes('detail')) {" +
+                "                courseDetailIndex = i;" +
+                "            } else if (heading.includes('class') && heading.includes('detail')) {" +
+                "                classDetailIndex = i;" +
                 "            } else if (heading.includes('slot')) {" +
                 "                slotIndex = i;" +
                 "            } else if (heading.includes('attended')) {" +
@@ -1279,20 +1293,49 @@ public class VTOPService extends Service {
                 "                percentageIndex = i;" +
                 "            }" +
                 "        }" +
-                "        var cells = table.getElementsByTagName('td');" +
-                "        while (courseTypeIndex < cells.length && slotIndex < cells.length  && attendedIndex < cells.length && totalIndex < cells.length && percentageIndex < cells.length) {" +
+                /*
+                    Fail loudly instead of returning an empty list, which used to leave the
+                    attendance table empty and silently blank out the timetable.
+                 */
+                "        var hasCourseType = courseTypeIndex !== undefined || courseDetailIndex !== undefined;" +
+                "        var hasSlot = slotIndex !== undefined || classDetailIndex !== undefined;" +
+                "        if (!hasCourseType || !hasSlot || attendedIndex === undefined || totalIndex === undefined || percentageIndex === undefined) {" +
+                "            response.error_code = 2;" +
+                "            return;" +
+                "        }" +
+                "        var rows = table.querySelectorAll('tbody tr');" +
+                "        for (var r = 0; r < rows.length; ++r) {" +
+                "            var cells = rows[r].getElementsByTagName('td');" +
+                "            if (cells.length < headings.length) {" +
+                "                continue;" +
+                "            }" +
                 "            var attendanceObject = {};" +
-                "            attendanceObject.course_type = cells[courseTypeIndex].innerText.trim();" +
-                "            attendanceObject.slot = cells[slotIndex].innerText.trim().split('+')[0].trim();" +
+                /*
+                    'Course Detail' reads 'BCSE306L - Artificial Intelligence - Theory Only',
+                    so the course type is the last hyphen separated value. Course titles may
+                    themselves contain a hyphen, hence reading it from the end.
+                 */
+                "            if (courseTypeIndex !== undefined) {" +
+                "                attendanceObject.course_type = cells[courseTypeIndex].innerText.trim();" +
+                "            } else {" +
+                "                var courseParts = cells[courseDetailIndex].innerText.trim().split('-');" +
+                "                attendanceObject.course_type = courseParts[courseParts.length - 1].trim();" +
+                "            }" +
+                /*
+                    'Class Detail' reads 'CH2026270500602 - F2+TF2 - AB3-508', so the slot is
+                    the second value. The venue contains a hyphen but the class ID does not,
+                    hence reading it from the start.
+                 */
+                "            if (slotIndex !== undefined) {" +
+                "                attendanceObject.slot = cells[slotIndex].innerText.trim().split('+')[0].trim();" +
+                "            } else {" +
+                "                var classParts = cells[classDetailIndex].innerText.trim().split('-');" +
+                "                attendanceObject.slot = classParts.length > 1 ? classParts[1].trim().split('+')[0].trim() : '';" +
+                "            }" +
                 "            attendanceObject.attended = parseInt(cells[attendedIndex].innerText.trim()) || 0;" +
                 "            attendanceObject.total = parseInt(cells[totalIndex].innerText.trim()) || 0;" +
                 "            attendanceObject.percentage = parseInt(cells[percentageIndex].innerText.trim()) || 0;" +
                 "            response.attendance.push(attendanceObject);" +
-                "            courseTypeIndex += headings.length;" +
-                "            slotIndex += headings.length;" +
-                "            attendedIndex += headings.length;" +
-                "            totalIndex += headings.length;" +
-                "            percentageIndex += headings.length;" +
                 "        }" +
                 "    }" +
                 "});" +
@@ -1300,6 +1343,12 @@ public class VTOPService extends Service {
                 "})();", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
+
+                if (response.has("error_code")) {
+                    error(601, "Couldn't read the attendance table, VTOP may have changed its layout.");
+                    return;
+                }
+
                 JSONArray attendanceArray = response.getJSONArray("attendance");
                 List<Attendance> attendance = new ArrayList<>();
 
