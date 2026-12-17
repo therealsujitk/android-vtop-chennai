@@ -4,6 +4,7 @@
     <declare-styleable name="InfoCard">
         <attr name="key" format="string" />
         <attr name="value" format="string" />
+        <attr name="sensitive" format="boolean" />
     </declare-styleable>
 
     <declare-styleable name="PerformanceCard">
