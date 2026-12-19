@@ -18,22 +18,22 @@ function getSpotlight() {
         success: function (res) {
             const doc = new DOMParser().parseFromString(res, 'text/html');
 
-            if (!doc.getElementsByClassName('box-info')) {
+            if (!doc.getElementById('spotlightCanvas')) {
                 return;
             }
 
-            const sheets = doc.getElementsByClassName('offcanvas');
+            const container = doc.getElementById('spotlightCanvas').getElementsByClassName('offcanvas-body')[0];
+            const categories = container.getElementsByTagName('div');
 
-            for (let i = 0; i < sheets.length; ++i) {
-                const header = sheets[i].getElementsByClassName('offcanvas-header')[0];
-                const title = header.getElementsByTagName('span')[0];
+            for (let i = 0; i < categories.length; ++i) {
+                const title = categories[i].getElementsByTagName('h5')[0];
 
                 if (title === undefined) {
                     continue;
                 }
 
                 const category = title.textContent;
-                const announcements = sheets[i].getElementsByClassName('offcanvas-body')[0].getElementsByTagName('li');
+                const announcements = categories[i].getElementsByTagName('li');
 
                 for (let j = 0; j < announcements.length; ++j) {
                     const spotlightItem = {};
