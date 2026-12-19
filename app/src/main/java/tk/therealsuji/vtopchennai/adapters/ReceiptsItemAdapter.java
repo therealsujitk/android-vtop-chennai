@@ -64,7 +64,7 @@ public class ReceiptsItemAdapter extends RecyclerView.Adapter<ReceiptsItemAdapte
             SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MMM-yyyy", Locale.ENGLISH);
 
             number.setText(String.valueOf(receipt.number));
-            amount.setText(new DecimalFormat("₹ #.00/-").format(receipt.amount));
+            amount.setText(new DecimalFormat("₹ #,##,##0.00/-").format(receipt.amount));
             date.setText(dateFormat.format(receipt.date).toUpperCase(Locale.ENGLISH));
         }
     }
