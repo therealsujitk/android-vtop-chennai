@@ -45,6 +45,7 @@ public class Course {
         public String courseType;
         public String faculty;
         public String slot;
+        public Integer credits;
         public String venue;
         public Integer attendanceAttended;
         public Integer attendanceTotal;

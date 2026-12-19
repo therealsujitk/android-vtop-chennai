@@ -159,12 +159,14 @@ public class CoursesItemAdapter extends RecyclerView.Adapter<CoursesItemAdapter.
         public void setCourseItem(Course.AllData courseItem) {
             TextView faculty = this.courseItem.findViewById(R.id.text_view_faculty);
             TextView venue = this.courseItem.findViewById(R.id.text_view_venue);
+            TextView credits = this.courseItem.findViewById(R.id.text_view_credits);
             TextView attendanceText = this.courseItem.findViewById(R.id.text_view_attendance);
             ChipGroup slots = this.courseItem.findViewById(R.id.chip_group_slots);
             ProgressBar attendanceProgress = this.courseItem.findViewById(R.id.progress_bar_attendance);
 
             faculty.setText(Html.fromHtml(this.courseItem.getContext().getString(R.string.faculty, courseItem.faculty), Html.FROM_HTML_MODE_LEGACY));
             venue.setText(Html.fromHtml(this.courseItem.getContext().getString(R.string.venue, courseItem.venue), Html.FROM_HTML_MODE_LEGACY));
+            credits.setText(Html.fromHtml(this.courseItem.getContext().getString(R.string.credits, courseItem.credits), Html.FROM_HTML_MODE_LEGACY));
 
             int chipIconResource = R.drawable.ic_theory;
 
