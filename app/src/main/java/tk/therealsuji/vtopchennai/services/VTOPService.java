@@ -6,6 +6,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -31,6 +32,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -182,25 +185,12 @@ public class VTOPService extends Service {
         this.webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
-                /*
-                 *  JSON response format
-                 *  {
-                 *      "page_type": "LANDING"|"HOME"|"LOGIN"
-                 *  }
-                 */
-                view.evaluateJavascript("(function() {" +
-                        "const response = {" +
-                        "   page_type: 'LANDING'" +
-                        "};" +
-                        "if (document.body === null) {" +
-                        "   response.page_type = 'BODY_NOT_READY';" +
-                        "} else if ($('input[id=\"authorizedIDX\"]').length === 1) {" +
-                        "   response.page_type = 'HOME';" +
-                        "} else if ($('form[id=\"vtopLoginForm\"]').length === 1) {" +
-                        "   response.page_type = 'LOGIN';" +
-                        "}" +
-                        "return response;" +
-                        "})();", responseString -> {
+
+                if (!injectJavaScriptFiles()) {
+                    return;
+                }
+
+                view.evaluateJavascript("getCurrentPage()", responseString -> {
                     try {
                         JSONObject response = new JSONObject(responseString);
                         String pageType = response.getString("page_type");
@@ -248,6 +238,33 @@ public class VTOPService extends Service {
     }
 
     /**
+     * Inject a bunch of JavaScript files into the browser to use for extraction.
+     */
+    private boolean injectJavaScriptFiles() {
+        try {
+            AssetManager assetManager = getAssets();
+            String[] files = assetManager.list("js");
+            assert files != null;
+
+            for (String file : files) {
+                InputStream is = assetManager.open("js/" + file);
+
+                byte[] buffer = new byte[is.available()];
+                is.read(buffer);
+                is.close();
+
+                String js = new String(buffer, StandardCharsets.UTF_8);
+                this.webView.evaluateJavascript(js, null);
+            }
+        } catch (Exception e) {
+            Toast.makeText(VTOPService.this, "Error: Failed to inject JavaScript files", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * VTOP randomly blocks user agents (I'm guessing to prevent people from using this app).
      * If a user agent is blocked, a new authorised one is fetched from my server and stored in shared preferences.
      */
@@ -286,7 +303,6 @@ public class VTOPService extends Service {
     private void destroyWebView() {
         this.webView.onPause();
         this.webView.removeAllViews();
-        this.webView.destroyDrawingCache();
         this.webView.pauseTimers();
 
         ViewGroup webViewParent = (ViewGroup) webView.getParent();
@@ -310,7 +326,7 @@ public class VTOPService extends Service {
 
         this.destroyWebView();
         stopSelf();
-        stopForeground(true);
+        stopForeground(STOP_FOREGROUND_REMOVE);
 
         try {
             this.callback.onServiceEnd();
@@ -376,27 +392,7 @@ public class VTOPService extends Service {
      * Function to open the login page.
      */
     private void openSignIn() {
-        /*
-         *  JSON response format
-         *  {
-         *      "success": true|false
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "const response = {" +
-                "    success: false" +
-                "};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url: '/vtop/prelogin/setup'," +
-                "    data: $('#stdForm').serialize()," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        response.success = true;" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("setupLoginPage()", responseString -> {
             try {
                 this.reloadPage("/login", false);
             } catch (Exception e) {
@@ -409,22 +405,7 @@ public class VTOPService extends Service {
      * Function to get the type of captcha (Default Captcha / Google reCaptcha).
      */
     private void getCaptchaType() {
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "captcha_type": "DEFAULT"|"GRECAPTCHA"
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "const response = {" +
-                "    captcha_type: 'DEFAULT'" +
-                "};" +
-                "if ($('input[id=\"gResponse\"]').length === 1) {" +
-                "   response.captcha_type = 'GRECAPTCHA';" +
-                "}" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getCaptchaType()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 this.notification.setContentTitle(getString(R.string.captcha_wait));
@@ -446,18 +427,7 @@ public class VTOPService extends Service {
      * Function to get the captcha from the portal's sign in page and load it into the ImageView.
      */
     private void getCaptcha() {
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "captcha": "data:image/png:base64, ContinuousGibberishText...."
-         *  }
-         */
-        this.webView.evaluateJavascript("(function() {" +
-                "return {" +
-                "   captcha: $('#captchaBlock img').get(0).src" +
-                "};" +
-                "})();", responseString -> {
+        this.webView.evaluateJavascript("getCaptchaImage()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
 
@@ -488,21 +458,7 @@ public class VTOPService extends Service {
             return;
         }
 
-        /*
-            Overriding the existing onSubmit function and attempting to render the reCaptcha
-         */
-        webView.evaluateJavascript("function callBuiltValidation(token) {" +
-                "    Android.signIn(token);" +
-                "}" +
-                "(function() {" +
-                "var executeInterval = setInterval(function() {" +
-                "    try {" +   // typeof grecaptcha != 'undefined' always returns true for some reason
-                "        grecaptcha.execute();" +
-                "        clearInterval(executeInterval);" +
-                "    } catch (err) {" +
-                "    }" +
-                "}, 500);" +
-                "})();", value -> {
+        webView.evaluateJavascript("executeGoogleCaptcha()", value -> {
         });
     }
 
@@ -526,64 +482,11 @@ public class VTOPService extends Service {
                         webViewParent.removeView(webView);
                     }
 
-                    /*
-                     *  JSON response format
-                     *  {
-                     *      "authorized": true|false,
-                     *      "error_message": null,
-                     *      "error_code": 0
-                     *  }
-                     */
-                    webView.evaluateJavascript("(function() {" +
-                            "if (typeof captchaInterval != 'undefined') clearInterval(captchaInterval);" +
-                            "if (typeof executeInterval != 'undefined') clearInterval(executeInterval);" +
-                            "$('#vtopLoginForm [name=\"username\"]').val('" + username.replaceAll("'", "\\\\'") + "');" +
-                            "$('#vtopLoginForm [name=\"password\"]').val('" + password.replaceAll("'", "\\\\'") + "');" +
-                            "$('#vtopLoginForm [name=\"captchaStr\"]').val('" + captcha.replaceAll("'", "\\\\'") + "');" +
-                            "$('#vtopLoginForm [name=\"gResponse\"]').val('" + captcha.replaceAll("'", "\\\\'") + "');" +
-                            "var response = {" +
-                            "    authorised: false," +
-                            "    error_message: null," +
-                            "    error_code: 0" +
-                            "};" +
-                            "$.ajax({" +
-                            "    type : 'POST'," +
-                            "    url : '/vtop/login'," +
-                            "    data : $('#vtopLoginForm').serialize()," +
-                            "    async: false," +
-                            "    success : function(res) {" +
-                            "        if(res.search('___INTERNAL___RESPONSE___') == -1) {" +
-                            "            $('#page_outline').html(res);" +
-                            "            if (res.includes('authorizedIDX')) {" +
-                            "                response.authorised = true;" +
-                            "                return;" +
-                            "            }" +
-                            "            var pageContent = res.toLowerCase();" +
-                            "            var invalidCaptchaRegex = new RegExp(/invalid\\s*captcha/);" +
-                            "            var invalidCredentialsRegex = new RegExp(/invalid\\s*(user\\s*name|login\\s*id|user\\s*id)\\s*\\/\\s*password/);" +
-                            "            var accountLockedRegex = new RegExp(/account\\s*is\\s*locked/);" +
-                            "            var maxFailAttemptsRegex = new RegExp(/maximum\\s*fail\\s*attempts\\s*reached/);" +
-                            "            if (invalidCaptchaRegex.test(pageContent)) {" +
-                            "                response.error_message = 'Invalid Captcha';" +
-                            "                response.error_code = 1;" +
-                            "            } else if(invalidCredentialsRegex.test(pageContent)) {" +
-                            "                response.error_message = 'Invalid Username / Password';" +
-                            "                response.error_code = 2;" +
-                            "            } else if(accountLockedRegex.test(pageContent)) {" +
-                            "                response.error_message = 'Your Account is Locked';" +
-                            "                response.error_code = 3;" +
-                            "            } else if(maxFailAttemptsRegex.test(pageContent)) {" +
-                            "                response.error_message = 'Maximum login attempts reached, open VTOP in your browser to reset your password';" +
-                            "                response.error_code = 4;" +
-                            "            } else {" +
-                            "                response.error_message = 'Unknown error';" +
-                            "                response.error_code = 5;" +
-                            "            }" +
-                            "        }" +
-                            "    }" +
-                            "});" +
-                            "return response;" +
-                            "})();", responseString -> {
+                    String escapedUsername = username.replace("'", "\\'");
+                    String escapedPassword = password.replace("'", "\\'");
+                    String escapedCaptcha = captcha.replace("'", "\\'");
+
+                    webView.evaluateJavascript(String.format("signIn('%s', '%s', '%s')", escapedUsername, escapedPassword, escapedCaptcha), responseString -> {
                         try {
                             JSONObject response = new JSONObject(responseString);
                             boolean isAuthorised = response.getBoolean("authorised");
@@ -618,55 +521,7 @@ public class VTOPService extends Service {
      * Function to get a list of the semesters. These semesters are obtained from the Timetable page.
      */
     private void getSemesters() {
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "semesters": [
-         *          {
-         *              "name": "Fall Semester 2020-21",
-         *              "id": "CH2020211"
-         *          },
-         *          {
-         *              "name": "Winter Semester 2020-21",
-         *              "id": "CH2020215"
-         *          },
-         *          ...
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'verifyMenu=true&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue + '&nocache=@(new Date().getTime())';" +
-                "var response = {};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'academics/common/StudentTimeTableChn'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        if (res.toLowerCase().includes('not authorized')) {" +
-                "            response.error_code = 1;" +
-                "            response.error_message = 'Unauthorised user agent';" +
-                "        } else if (res.toLowerCase().includes('time table')) {" +
-                "            var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "            var options = doc.getElementById('semesterSubId').getElementsByTagName('option');" +
-                "            var semesters = [];" +
-                "            for(var i = 0; i < options.length; ++i) {" +
-                "                if(!options[i].value) {" +
-                "                    continue;" +
-                "                }" +
-                "                var semester = {" +
-                "                    name: options[i].innerText," +
-                "                    id: options[i].value" +
-                "                };" +
-                "                semesters.push(semester);" +
-                "            }" +
-                "            response.semesters = semesters;" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getSemesters()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
 
@@ -714,38 +569,7 @@ public class VTOPService extends Service {
      */
     private void getName() {
         updateProgress(R.string.downloading_profile);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "name": "JOHN DOE"
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'verifyMenu=true&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue + '&nocache=@(new Date().getTime())';" +
-                "var response = {};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'studentsRecord/StudentProfileAllView'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        if(res.toLowerCase().includes('personal information')) {" +
-                "            var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "            var cells = doc.getElementsByTagName('td');" +
-                "            for(var i = 0; i < cells.length; ++i) {" +
-                "                var key = cells[i].innerText.toLowerCase();" +
-                "                if(key.includes('student') && key.includes('name')) {" +
-                "                    response.name = cells[++i].innerHTML;" +
-                "                    break;" +
-                "                }" +
-                "            }" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getName()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 sharedPreferences.edit().putString("name", response.getString("name")).apply();
@@ -758,52 +582,11 @@ public class VTOPService extends Service {
     }
 
     /**
-     * Function to sve the earned credits and CGPA in SharedPreferences.
+     * Function to save the earned credits and CGPA in SharedPreferences.
      */
     private void getCreditsCGPA() {
         this.updateProgress(null);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "cgpa": 8.58
-         *      "total_credits": 64
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'verifyMenu=true&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue + '&nocache=@(new Date().getTime())';" +
-                "var response = {};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'examinations/examGradeView/StudentGradeHistory'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var tables = doc.getElementsByTagName('table');" +
-                "        for (var i = tables.length - 1; i >= 0 ; --i) {" +
-                "            var headings = tables[i].getElementsByTagName('tr')[0].getElementsByTagName('td');" +
-                "            if (headings[0].innerText.toLowerCase().includes('credits')) {" +
-                "                var creditsIndex, cgpaIndex;" +
-                "                for (var j = 0; j < headings.length; ++j) {" +
-                "                    var heading = headings[j].innerText.toLowerCase();" +
-                "                    if (heading.includes('earned')) {" +
-                "                        creditsIndex = j + headings.length;" +
-                "                    } else if (heading.includes('cgpa')) {" +
-                "                        cgpaIndex = j + headings.length;" +
-                "                    }" +
-                "                }" +
-                "                var cells = tables[i].getElementsByTagName('td');" +
-                "                response.cgpa = parseFloat(cells[cgpaIndex].innerText) || 0;" +
-                "                response.total_credits = parseFloat(cells[creditsIndex].innerText) || 0;" +
-                "                break;" +
-                "            }" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getCreditsAndCGPA()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 this.sharedPreferences.edit().putFloat("cgpa", (float) response.getDouble("cgpa")).apply();
@@ -821,86 +604,7 @@ public class VTOPService extends Service {
      */
     private void downloadCourses() {
         this.updateProgress(R.string.downloading_courses);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "courses": [
-         *          {
-         *              "code": "CSE1001",
-         *              "title": "Problem Solving and Programming",
-         *              "type": "lab"|"project"|"theory",
-         *              "credits": 3,
-         *              "slots": [
-         *                  "L45",
-         *                  "L46"
-         *              ],
-         *              "venue": "AB2 - 015",
-         *              "faculty": "JOHN DOE"
-         *          },
-         *          ...
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = '_csrf=' + csrfValue + '&semesterSubId=' + '" + semesterID + "' + '&authorizedID=' + $('#authorizedIDX').val();" +
-                "var response = {" +
-                "    courses: []" +
-                "};" +
-                "$.ajax({" +
-                "    type : 'POST'," +
-                "    url : 'processViewTimeTable'," +
-                "    data : data," +
-                "    async: false," +
-                "    success : function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        if (!doc.getElementById('studentDetailsList')) {" +
-                "            return;" +
-                "        }" +
-                "        var table = doc.getElementById('studentDetailsList').getElementsByTagName('table')[0];" +
-                "        var headings = table.getElementsByTagName('th');" +
-                "        var courseIndex, creditsIndex, slotVenueIndex, facultyIndex;" +
-                "        for(var i = 0; i < headings.length; ++i) {" +
-                "            var heading = headings[i].innerText.toLowerCase();" +
-                "            if (heading == 'course') {" +
-                "                courseIndex = i;" +
-                "            } else if (heading == 'l t p j c') {" +
-                "                creditsIndex = i;" +
-                "            } else if (heading.includes('slot')) {" +
-                "                slotVenueIndex = i;" +
-                "            } else if (heading.includes('faculty')) {" +
-                "                facultyIndex = i;" +
-                "            }" +
-                "        }" +
-                "        var cells = table.getElementsByTagName('td');" +
-                "        var headingOffset = headings[0].innerText.toLowerCase().includes('invoice') ? -1 : 0;" +
-                "        var cellOffset = cells[0].innerText.toLowerCase().includes('invoice') ? 1 : 0;" +
-                "        var offset = headingOffset + cellOffset;" +
-                "        while (courseIndex < cells.length && creditsIndex < cells.length && slotVenueIndex < cells.length && facultyIndex < cells.length) {" +
-                "            var course = {};" +
-                "            var rawCourse = cells[courseIndex + offset].innerText.replace(/\\t/g,'').replace(/\\n/g,' ');" +
-                "            var rawCourseType = rawCourse.split('(').slice(-1)[0].toLowerCase();" +
-                "            var rawCredits = cells[creditsIndex + offset].innerText.replace(/\\t/g,'').replace(/\\n/g,' ').trim().split(' ');" +
-                "            var rawSlotVenue = cells[slotVenueIndex + offset].innerText.replace(/\\t/g,'').replace(/\\n/g,'').split('-');" +
-                "            var rawFaculty = cells[facultyIndex + offset].innerText.replace(/\\t/g,'').replace(/\\n/g,'').split('-');" +
-                "            course.code = rawCourse.split('-')[0].trim();" +
-                "            course.title = rawCourse.split('-').slice(1).join('-').split('(')[0].trim();" +
-                "            course.type = (rawCourseType.includes('lab')) ? 'lab' : ((rawCourseType.includes('project')) ? 'project' : 'theory');" +
-                "            course.credits = parseInt(rawCredits[rawCredits.length - 1]) || 0;" +
-                "            course.slots = rawSlotVenue[0].trim().split('+');" +
-                "            course.venue = rawSlotVenue.slice(1, rawSlotVenue.length).join(' - ').trim();" +
-                "            course.faculty = rawFaculty[0].trim();" +
-                "            response.courses.push(course);" +
-                "            courseIndex += headings.length + headingOffset;" +
-                "            creditsIndex += headings.length + headingOffset;" +
-                "            slotVenueIndex += headings.length + headingOffset;" +
-                "            facultyIndex += headings.length + headingOffset;" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript(String.format("getCourses('%s')", semesterID), responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 JSONArray courseArray = response.getJSONArray("courses");
@@ -970,7 +674,7 @@ public class VTOPService extends Service {
                         )
                         .subscribeOn(Schedulers.single())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(new Observer<Object>() {
+                        .subscribe(new Observer<>() {
                             @Override
                             public void onSubscribe(@NonNull Disposable d) {
                             }
@@ -1000,114 +704,7 @@ public class VTOPService extends Service {
      */
     private void downloadTimetable() {
         updateProgress(R.string.downloading_timetable);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "lab": [
-         *          {
-         *              "start_time": "08:00",
-         *              "end_time": "08:50",
-         *              "sunday": null,
-         *              "monday": null",
-         *              "tuesday": null,
-         *              "wednesday": null,
-         *              "thursday": null,
-         *              "friday": null,
-         *              "saturday": null,
-         *          },
-         *          ...
-         *      ],
-         *      "theory": [
-         *          {
-         *              "start_time": "08:00",
-         *              "end_time": "08:50",
-         *              "sunday": null,
-         *              "monday": "A1",
-         *              "tuesday": "B1",
-         *              "wednesday": null,
-         *              "thursday": "D1",
-         *              "friday": "E1",
-         *              "saturday": "F1",
-         *          },
-         *          ...
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = '_csrf=' + csrfValue + '&semesterSubId=' + '" + semesterID + "' + '&authorizedID=' + $('#authorizedIDX').val();" +
-                "var response = {" +
-                "    lab: []," +
-                "    theory: []" +
-                "};" +
-                "$.ajax({" +
-                "    type : 'POST'," +
-                "    url : 'processViewTimeTable'," +
-                "    data : data," +
-                "    async: false," +
-                "    success : function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var spans = doc.getElementById('getStudentDetails').getElementsByTagName('span');" +
-                "        if(spans[0].innerText.toLowerCase().includes('no record(s) found')) {" +
-                "           return;" +
-                "        }" +
-                "        var cells = doc.getElementById('timeTableStyle').getElementsByTagName('td');" +
-                "        var key, type;" +
-                "        for (var i = 0, j = 0; i < cells.length; ++i) {" +
-                "            var content = cells[i].innerText.toUpperCase();" +
-                "            if (content.includes('THEORY')) {" +
-                "                type = 'theory';" +
-                "                j = 0;" +
-                "                continue;" +
-                "            } else if (content.includes('LAB')) {" +
-                "                type = 'lab';" +
-                "                j = 0;" +
-                "                continue;" +
-                "            } else if (content.includes('START')) {" +
-                "                key = 'start';" +
-                "                continue;" +
-                "            } else if (content.includes('END')) {" +
-                "                key = 'end';" +
-                "                continue;" +
-                "            } else if (content.includes('SUN')) {" +
-                "                key = 'sunday';" +
-                "                continue;" +
-                "            } else if (content.includes('MON')) {" +
-                "                key = 'monday';" +
-                "                continue;" +
-                "            } else if (content.includes('TUE')) {" +
-                "                key = 'tuesday';" +
-                "                continue;" +
-                "            } else if (content.includes('WED')) {" +
-                "                key = 'wednesday';" +
-                "                continue;" +
-                "            } else if (content.includes('THU')) {" +
-                "                key = 'thursday';" +
-                "                continue;" +
-                "            } else if (content.includes('FRI')) {" +
-                "                key = 'friday';" +
-                "                continue;" +
-                "            } else if (content.includes('SAT')) {" +
-                "                key = 'saturday';" +
-                "                continue;" +
-                "            } else if (content.includes('LUNCH')) {" +
-                "                continue;" +
-                "            }" +
-                "            if (key == 'start') {" +
-                "                response[type].push({ start_time: content.trim() });" +
-                "            } else if (key == 'end') {" +
-                "                response[type][j++].end_time = content.trim();" +
-                "            } else if (content.split('-').length > 1) {" +
-                "                response[type][j++][key] = content.split('-')[0].trim();" +
-                "            } else {" +
-                "                response[type][j++][key] = null;" +
-                "            }" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript(String.format("getTimetable('%s')", semesterID), responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 JSONArray labArray = response.getJSONArray("lab");
@@ -1203,7 +800,7 @@ public class VTOPService extends Service {
                         )
                         .subscribeOn(Schedulers.single())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(new Observer<Object>() {
+                        .subscribe(new Observer<>() {
                             @Override
                             public void onSubscribe(@NonNull Disposable d) {
                             }
@@ -1233,114 +830,7 @@ public class VTOPService extends Service {
      */
     private void downloadAttendance() {
         updateProgress(R.string.downloading_attendance);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "attendance": [
-         *          {
-         *              "slot": "L45",
-         *              "course_type": "Lab Only"
-         *              "attended": 81,
-         *              "total": 83,
-         *              "percentage": 98
-         *          },
-         *          ...
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = '_csrf=' + csrfValue + '&semesterSubId=' + '" + semesterID + "' + '&authorizedID=' + $('#authorizedIDX').val();" +
-                "var response = {" +
-                "    attendance: []" +
-                "};" +
-                "$.ajax({" +
-                "    type : 'POST'," +
-                "    url : 'processViewStudentAttendance'," +
-                "    data : data," +
-                "    async: false," +
-                "    success : function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var table = doc.getElementById('getStudentDetails');" +
-                "        if (table === null) {" +
-                "            response.error_code = 1;" +
-                "            return;" +
-                "        }" +
-                /*
-                    VTOP renders the attendance table's header row with <td><b>..</b></td>
-                    inside <thead> rather than <th>, so headers are read from the header row
-                    directly and fall back to <th> for the older layout.
-                 */
-                "        var headerRow = table.querySelector('thead tr');" +
-                "        var headings = headerRow === null ? table.getElementsByTagName('th') : headerRow.querySelectorAll('th, td');" +
-                "        var courseTypeIndex, courseDetailIndex, classDetailIndex, slotIndex, attendedIndex, totalIndex, percentageIndex;" +
-                "        for (var i = 0; i < headings.length; ++i) {" +
-                "            var heading = headings[i].innerText.toLowerCase();" +
-                "            if (heading.includes('course') && heading.includes('type')) {" +
-                "                courseTypeIndex = i;" +
-                "            } else if (heading.includes('course') && heading.includes('detail')) {" +
-                "                courseDetailIndex = i;" +
-                "            } else if (heading.includes('class') && heading.includes('detail')) {" +
-                "                classDetailIndex = i;" +
-                "            } else if (heading.includes('slot')) {" +
-                "                slotIndex = i;" +
-                "            } else if (heading.includes('attended')) {" +
-                "                attendedIndex = i;" +
-                "            } else if (heading.includes('total')) {" +
-                "                totalIndex = i;" +
-                "            } else if (heading.includes('percentage')) {" +
-                "                percentageIndex = i;" +
-                "            }" +
-                "        }" +
-                /*
-                    Fail loudly instead of returning an empty list, which used to leave the
-                    attendance table empty and silently blank out the timetable.
-                 */
-                "        var hasCourseType = courseTypeIndex !== undefined || courseDetailIndex !== undefined;" +
-                "        var hasSlot = slotIndex !== undefined || classDetailIndex !== undefined;" +
-                "        if (!hasCourseType || !hasSlot || attendedIndex === undefined || totalIndex === undefined || percentageIndex === undefined) {" +
-                "            response.error_code = 2;" +
-                "            return;" +
-                "        }" +
-                "        var rows = table.querySelectorAll('tbody tr');" +
-                "        for (var r = 0; r < rows.length; ++r) {" +
-                "            var cells = rows[r].getElementsByTagName('td');" +
-                "            if (cells.length < headings.length) {" +
-                "                continue;" +
-                "            }" +
-                "            var attendanceObject = {};" +
-                /*
-                    'Course Detail' reads 'BCSE306L - Artificial Intelligence - Theory Only',
-                    so the course type is the last hyphen separated value. Course titles may
-                    themselves contain a hyphen, hence reading it from the end.
-                 */
-                "            if (courseTypeIndex !== undefined) {" +
-                "                attendanceObject.course_type = cells[courseTypeIndex].innerText.trim();" +
-                "            } else {" +
-                "                var courseParts = cells[courseDetailIndex].innerText.trim().split('-');" +
-                "                attendanceObject.course_type = courseParts[courseParts.length - 1].trim();" +
-                "            }" +
-                /*
-                    'Class Detail' reads 'CH2026270500602 - F2+TF2 - AB3-508', so the slot is
-                    the second value. The venue contains a hyphen but the class ID does not,
-                    hence reading it from the start.
-                 */
-                "            if (slotIndex !== undefined) {" +
-                "                attendanceObject.slot = cells[slotIndex].innerText.trim().split('+')[0].trim();" +
-                "            } else {" +
-                "                var classParts = cells[classDetailIndex].innerText.trim().split('-');" +
-                "                attendanceObject.slot = classParts.length > 1 ? classParts[1].trim().split('+')[0].trim() : '';" +
-                "            }" +
-                "            attendanceObject.attended = parseInt(cells[attendedIndex].innerText.trim()) || 0;" +
-                "            attendanceObject.total = parseInt(cells[totalIndex].innerText.trim()) || 0;" +
-                "            attendanceObject.percentage = parseInt(cells[percentageIndex].innerText.trim()) || 0;" +
-                "            response.attendance.push(attendanceObject);" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript(String.format("getAttendance('%s')", semesterID), responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
 
@@ -1395,7 +885,7 @@ public class VTOPService extends Service {
                         .concat(deleteObservable, insertObservable)
                         .subscribeOn(Schedulers.single())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(new Observer<Object>() {
+                        .subscribe(new Observer<>() {
                             @Override
                             public void onSubscribe(@NonNull Disposable d) {
 
@@ -1427,107 +917,7 @@ public class VTOPService extends Service {
      */
     private void downloadMarks() {
         updateProgress(R.string.downloading_marks);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "marks": [
-         *          {
-         *              "slot": "A1",
-         *              "course_type": "Theory Only",
-         *              "title": "CAT 1",
-         *              "score": 26,
-         *              "max_score": 30,
-         *              "weightage": 13,
-         *              "max_weightage": 15,
-         *              "average": null
-         *              "status": "Present"
-         *          },
-         *          ...
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'semesterSubId=' + '" + semesterID + "' + '&authorizedID=' + $('#authorizedIDX').val()  + '&_csrf=' + csrfValue;" +
-                "var response = {" +
-                "    marks: []" +
-                "};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'examinations/doStudentMarkView'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        if(res.toLowerCase().includes('no data found')) {" +
-                "            return;" +
-                "        }" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var table = doc.getElementById('fixedTableContainer');" +
-                "        var rows = table.getElementsByTagName('tr');" +
-                "        var headings = rows[0].getElementsByTagName('td');" +
-                "        var courseTypeIndex, slotIndex;" +
-                "        for (var i = 0; i < headings.length; ++i) {" +
-                "            var heading = headings[i].innerText.toLowerCase();" +
-                "            if (heading.includes('course') && heading.includes('type')) {" +
-                "                courseTypeIndex = i;" +
-                "            } else if (heading.includes('slot')) {" +
-                "                slotIndex = i;" +
-                "            }" +
-                "        }" +
-                "        for (var i = 1; i < rows.length; ++i) {" +
-                "            var rawCourseType = rows[i].getElementsByTagName('td')[courseTypeIndex].innerText.trim().toLowerCase();" +
-                "            var courseType = (rawCourseType.includes('lab')) ? 'lab' : ((rawCourseType.includes('project')) ? 'project' : 'theory');" +
-                "            var slot = rows[i++].getElementsByTagName('td')[slotIndex].innerText.split('+')[0].trim();" +
-                "            var innerTable = rows[i].getElementsByTagName('table')[0];" +
-                "            var innerRows = innerTable.getElementsByTagName('tr');" +
-                "            var innerHeadings = innerRows[0].getElementsByTagName('td');" +
-                "            var titleIndex, scoreIndex, maxScoreIndex, weightageIndex, maxWeightageIndex, averageIndex, statusIndex;" +
-                "            for (var j = 0; j < innerHeadings.length; ++j) {" +
-                "                var innerHeading = innerHeadings[j].innerText.toLowerCase();" +
-                "                if (innerHeading.includes('title')) {" +
-                "                    titleIndex = j + innerHeadings.length;" +
-                "                } else if (innerHeading.includes('max')) {" +
-                "                    maxScoreIndex = j + innerHeadings.length;" +
-                "                } else if (innerHeading.includes('%')) {" +
-                "                    maxWeightageIndex = j + innerHeadings.length;" +
-                "                } else if (innerHeading.includes('status')) {" +
-                "                    statusIndex = j + innerHeadings.length;" +
-                "                } else if (innerHeading.includes('scored')) {" +
-                "                    scoreIndex = j + innerHeadings.length;" +
-                "                } else if (innerHeading.includes('weightage') && innerHeading.includes('mark')) {" +
-                "                    weightageIndex = j + innerHeadings.length;" +
-                "                } else if (innerHeading.includes('average')) {" +
-                "                    averageIndex = j + innerHeadings.length;" +
-                "                }" +
-                "            }" +
-                "            var innerCells = innerTable.getElementsByTagName('td');" +
-                "            while(titleIndex < innerCells.length && scoreIndex < innerCells.length && maxScoreIndex < innerCells.length && weightageIndex < innerCells.length && maxWeightageIndex < innerCells.length && averageIndex < innerCells.length && statusIndex < innerCells.length) {" +
-                "                var mark = {};" +
-                "                mark.slot = slot;" +
-                "                mark.course_type = courseType;" +
-                "                mark.title = innerCells[titleIndex].innerText.trim();" +
-                "                mark.score = parseFloat(innerCells[scoreIndex].innerText) || 0;" +
-                "                mark.max_score = parseFloat(innerCells[maxScoreIndex].innerText) || null;" +
-                "                mark.weightage = parseFloat(innerCells[weightageIndex].innerText) || 0;" +
-                "                mark.max_weightage = parseFloat(innerCells[maxWeightageIndex].innerText) || null;" +
-                "                mark.average = parseFloat(innerCells[averageIndex].innerText) || null;" +
-                "                mark.status = innerCells[statusIndex].innerText.trim();" +
-                "                response.marks.push(mark);" +
-                "                titleIndex += innerHeadings.length;" +
-                "                scoreIndex += innerHeadings.length;" +
-                "                maxScoreIndex += innerHeadings.length;" +
-                "                weightageIndex += innerHeadings.length;" +
-                "                maxWeightageIndex += innerHeadings.length;" +
-                "                averageIndex += innerHeadings.length;" +
-                "                statusIndex += innerHeadings.length;" +
-                "            }" +
-                "            i += innerRows.length;" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript(String.format("getMarks('%s')", semesterID), responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 JSONArray marksArray = response.getJSONArray("marks");
@@ -1640,71 +1030,7 @@ public class VTOPService extends Service {
      */
     private void downloadGrades() {
         updateProgress(null);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "grades": [
-         *          {
-         *              "course_code": "CSE1001",
-         *              "grade": "S"
-         *          },
-         *          ...
-         *      ],
-         *      "gpa": 8.58
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'semesterSubId=' + '" + semesterID + "' + '&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue;" +
-                "var response = {" +
-                "    grades: []," +
-                "    gpa: null" +
-                "};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'examinations/examGradeView/doStudentGradeView'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        if(res.toLowerCase().includes('no records')) {" +
-                "            return;" +
-                "        }" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var table = doc.getElementsByTagName('table')[0];" +
-                "        var headings = table.getElementsByTagName('th');" +
-                "        var courseCodeIndex, gradeIndex, creditsIndex, creditsSpan;" +
-                "        for (var i = 0; i < headings.length; ++i) {" +
-                "            var heading = headings[i].innerText.toLowerCase();" +
-                "            if (heading.includes('code')) {" +
-                "                courseCodeIndex = i;" +
-                "            } else if (heading.includes('credits')) {" +
-                "                creditsIndex = i;" +
-                "                creditsSpan = headings[i].colSpan;" +
-                "            } else if (heading.includes('grade')) {" +
-                "                gradeIndex = i;" +
-                "            }" +
-                "        }" +
-                "        if (courseCodeIndex > creditsIndex) {" +
-                "            courseCodeIndex += creditsSpan - 1;" +
-                "        }" +
-                "        if (gradeIndex > creditsIndex) {" +
-                "            gradeIndex += creditsSpan - 1;" +
-                "        }" +
-                "        var cells = table.getElementsByTagName('td');" +
-                "        while(courseCodeIndex < cells.length && gradeIndex < cells.length) {" +
-                "            var grade = {};" +
-                "            grade.course_code = cells[courseCodeIndex].innerText.trim();" +
-                "            grade.grade = cells[gradeIndex].innerText.trim();" +
-                "            response.grades.push(grade);" +
-                "            courseCodeIndex += headings.length - 1;" +
-                "            gradeIndex += headings.length - 1;" +
-                "        }" +
-                "        response.gpa = cells[cells.length - 1].innerText.split(':')[1].trim();" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript(String.format("getGrades('%s')", semesterID), responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 JSONArray gradesArray = response.getJSONArray("grades");
@@ -1734,7 +1060,7 @@ public class VTOPService extends Service {
                         )
                         .subscribeOn(Schedulers.single())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(new Observer<Object>() {
+                        .subscribe(new Observer<>() {
                             @Override
                             public void onSubscribe(@NonNull Disposable d) {
                             }
@@ -1764,98 +1090,7 @@ public class VTOPService extends Service {
      */
     private void downloadExamSchedule() {
         updateProgress(R.string.downloading_exam_schedule);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "FAT": [
-         *          {
-         *              "slot": "A1",
-         *              "date": "01-JAN-2020",
-         *              "start_time": "9:30 AM",
-         *              "end_time": "12:30 PM",
-         *              "venue": "DB-101",
-         *              "seat_location": "R1C1",
-         *              "seat_number": 1
-         *          },
-         *          ...
-         *      ],
-         *      ...
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'semesterSubId=' + '" + semesterID + "' + '&authorizedID=' + $('#authorizedIDX').val()  + '&_csrf=' + csrfValue;" +
-                "var response = {};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url: 'examinations/doSearchExamScheduleForStudent'," +
-                "    data: data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        if(res.toLowerCase().includes('not found')) {" +
-                "            return;" +
-                "        }" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var slotIndex, dateIndex, timingIndex, venueIndex, locationIndex, numberIndex;" +
-                "        var columns = doc.getElementsByTagName('tr')[0].getElementsByTagName('td');" +
-                "        for (var i = 0; i < columns.length; ++i) {" +
-                "            var heading = columns[i].innerText.toLowerCase();" +
-                "            if (heading.includes('slot')) {" +
-                "                slotIndex = i;" +
-                "            } else if (heading.includes('date')) {" +
-                "                dateIndex = i;" +
-                "            } else if (heading.includes('exam') && heading.includes('time')) {" +
-                "                timingIndex = i;" +
-                "            } else if (heading.includes('venue')) {" +
-                "                venueIndex = i;" +
-                "            } else if (heading.includes('location')) {" +
-                "                locationIndex = i;" +
-                "            } else if (heading.includes('seat') && heading.includes('no.')) {" +
-                "                numberIndex = i;" +
-                "            }" +
-                "        }" +
-                "        var examTitle = '', exam = {}, cells = doc.getElementsByTagName('td');" +
-                "        for (var i = columns.length; i < cells.length; ++i) {" +
-                "            if (cells[i].colSpan > 1) {" +
-                "                examTitle = cells[i].innerText.trim();" +
-                "                response[examTitle] = [];" +
-                "                continue;" +
-                "            }" +
-                "            var index = (i - Object.keys(response).length) % columns.length;" +
-                "            if (index == slotIndex) {" +
-                "                exam.slot = cells[i].innerText.trim().split('+')[0];" +
-                "            } else if (index == dateIndex) {" +
-                "                var date = cells[i].innerText.trim().toUpperCase();" +
-                "                exam.date = date == '' ? null : date;" +
-                "            } else if (index == timingIndex) {" +
-                "                var timings = cells[i].innerText.trim().split('-');" +
-                "                if (timings.length == 2) {" +
-                "                    exam.start_time = timings[0].trim();" +
-                "                    exam.end_time = timings[1].trim();" +
-                "                } else {" +
-                "                    exam.start_time = null;" +
-                "                    exam.end_time = null;" +
-                "                }" +
-                "            } else if (index == venueIndex) {" +
-                "                var venue = cells[i].innerText.trim();" +
-                "                exam.venue = venue.replace(/-/g,'') == '' ? null : venue;" +
-                "            } else if (index == locationIndex) {" +
-                "                var location = cells[i].innerText.trim();" +
-                "                exam.seat_location = location.replace(/-/g,'') == '' ? null : location;" +
-                "            } else if (index == numberIndex) {" +
-                "                var number = cells[i].innerText.trim();" +
-                "                exam.seat_number = number.replace(/-/g,'') == '' ? null : parseInt(number);" +
-                "            }" +
-                "            if (Object.keys(exam).length == 7) {" +
-                "                response[examTitle].push(exam);" +
-                "                exam = {};" +
-                "            }" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript(String.format("getExamSchedule('%s')", semesterID), responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 Iterator<String> keys = response.keys();
@@ -1918,7 +1153,7 @@ public class VTOPService extends Service {
                         )
                         .subscribeOn(Schedulers.single())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(new Observer<Object>() {
+                        .subscribe(new Observer<>() {
                             @Override
                             public void onSubscribe(@NonNull Disposable d) {
                             }
@@ -1948,45 +1183,7 @@ public class VTOPService extends Service {
      */
     private void downloadProctor() {
         updateProgress(R.string.downloading_staff);
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "proctor" [
-         *          {
-         *              "key": "",
-         *              "value": ""
-         *          },
-         *          ...
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'verifyMenu=true&winImage=' + $('#winImage').val() + '&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue + '&nocache=@(new Date().getTime())';" +
-                "var response = {" +
-                "    proctor: []" +
-                "};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'proctor/viewProctorDetails'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var cells = doc.getElementById('showDetails').getElementsByTagName('td');" +
-                "        for(var i = 0; i < cells.length; ++i) {" +
-                "            if(cells[i].innerHTML.includes('img')) {" +
-                "                continue;" +
-                "            }" +
-                "            var record = {};" +
-                "            record.key = cells[i].innerText.trim() || null;" +
-                "            record.value = cells[++i].innerText.trim() || null;" +
-                "            response.proctor.push(record);" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getProctor()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 JSONArray proctorArray = response.getJSONArray("proctor");
@@ -2016,7 +1213,7 @@ public class VTOPService extends Service {
                         )
                         .subscribeOn(Schedulers.single())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(new Observer<Object>() {
+                        .subscribe(new Observer<>() {
                             @Override
                             public void onSubscribe(@NonNull Disposable d) {
                             }
@@ -2046,56 +1243,7 @@ public class VTOPService extends Service {
      */
     private void downloadDeanHOD(final int lastIndex) {
         updateProgress(null);
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "dean": [
-         *          {
-         *              "key": "",
-         *              "value": ""
-         *          },
-         *          ...
-         *      ],
-         *      "hod": [
-         *          {
-         *              "key": "",
-         *              "value": ""
-         *          },
-         *          ...
-         *      ],
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'verifyMenu=true&winImage=' + $('#winImage').val() + '&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue + '&nocache=@(new Date().getTime())';" +
-                "var response = {};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'hrms/viewHodDeanDetails'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var tables = doc.getElementsByTagName('table');" +
-                "        var headings = doc.getElementsByTagName('h3');" +
-                "        for (var i = 0; i < tables.length; ++i) {" +
-                "            var heading = headings[i].innerText.toLowerCase().trim();" +
-                "            var cells = tables[i].getElementsByTagName('td');" +
-                "            response[heading] = [];" +
-                "            for (var j = 0; j < cells.length; ++j) {" +
-                "                if(cells[j].innerHTML.includes('img')) {" +
-                "                    continue;" +
-                "                }" +
-                "                var record = {};" +
-                "                record.key = cells[j].innerText.trim() || null;" +
-                "                record.value = cells[++j].innerText.trim() || null;" +
-                "                response[heading].push(record);" +
-                "            }" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getDeanAndHOD()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 Iterator<String> keys = response.keys();
@@ -2158,66 +1306,7 @@ public class VTOPService extends Service {
      */
     private void downloadSpotlight() {
         updateProgress(R.string.downloading_spotlight);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "spotlight": [
-         *          {
-         *              "announcement": "",
-         *              "category": "",
-         *              "link": null
-         *          },
-         *          ...
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = '_csrf=' + csrfValue + '&authorizedID=' + $('#authorizedIDX').val() + '&x=';" +
-                "var response = {" +
-                "    spotlight: []" +
-                "};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'home'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        if(!doc.getElementsByClassName('box-info')) {" +
-                "            return;" +
-                "        }" +
-                "        var sheets = doc.getElementsByClassName('offcanvas');" +
-                "        for(var i = 0; i < sheets.length; ++i) {" +
-                "            const header = sheets[i].getElementsByClassName('offcanvas-header')[0];" +
-                "            const title = header.getElementsByTagName('span')[0];" +
-                "            if (title === undefined) {" +
-                "                continue;" +
-                "            }" +
-                "            const category = title.textContent;" +
-                "            var announcements = sheets[i].getElementsByClassName('offcanvas-body')[0].getElementsByTagName('li');" +
-                "            for(var j = 0; j < announcements.length; ++j) {" +
-                "                var spotlightItem = {};" +
-                "                spotlightItem.category = category;" +
-                "                spotlightItem.announcement = announcements[j].textContent.replace(/\\t/g,'').replace(/\\n/g,' ').trim();" +
-                "                if (announcements[j].getElementsByTagName('a').length == 0) {" +
-                "                    spotlightItem.link = null;" +
-                "                } else {" +
-                "                    var link = announcements[j].getElementsByTagName('a')[0];" +
-                "                    if(link.getAttribute('onclick')) {" +
-                "                        spotlightItem.link = link.getAttribute('onclick').split('\\'')[1];" +
-                "                    } else {" +
-                "                        spotlightItem.link = link.href;" +
-                "                    }" +
-                "                }" +
-                "                response.spotlight.push(spotlightItem);" +
-                "            }" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getSpotlight()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 JSONArray spotlightArray = response.getJSONArray("spotlight");
@@ -2267,59 +1356,7 @@ public class VTOPService extends Service {
      */
     private void downloadReceipts() {
         updateProgress(R.string.downloading_receipts);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "receipts": [
-         *          {
-         *              "number": "10067",
-         *              "amount": 97500,
-         *              "date": "14-AUG-2020"
-         *          }
-         *      ]
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'verifyMenu=true&winImage=' + $('#winImage').val() + '&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue + '&nocache=@(new Date().getTime())';" +
-                "var response = {" +
-                "    receipts: []" +
-                "};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'p2p/getReceiptsApplno'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        var doc = new DOMParser().parseFromString(res, 'text/html');" +
-                "        var headings = doc.getElementsByTagName('tr')[0].getElementsByTagName('td');" +
-                "        var cells = doc.getElementsByTagName('td');" +
-                "        var receiptIndex, amountIndex, dateIndex;" +
-                "        for(var i = 0; i < headings.length; ++i) {" +
-                "            var heading = headings[i].innerText.toLowerCase();" +
-                "            if(heading.includes('receipt')) {" +
-                "                receiptIndex = i + headings.length;" +
-                "            } else if (heading.includes('date')) {" +
-                "                dateIndex = i + headings.length;" +
-                "            } else if (heading.includes('amount')) {" +
-                "                amountIndex = i + headings.length;" +
-                "            }" +
-                "        }" +
-                "        while (receiptIndex < cells.length && amountIndex < cells.length && dateIndex < cells.length) {" +
-                "            var receipt = {};" +
-                "            receipt.number = parseInt(cells[receiptIndex].innerText.trim()) || null;" +
-                "            receipt.amount = parseFloat(cells[amountIndex].innerText.trim()) || 0;" +
-                "            receipt.date = cells[dateIndex].innerText.trim();" +
-                "            response.receipts.push(receipt);" +
-                "            receiptIndex += headings.length;" +
-                "            amountIndex += headings.length;" +
-                "            dateIndex += headings.length;" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("getReceipts()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 JSONArray receiptsArray = response.getJSONArray("receipts");
@@ -2357,7 +1394,7 @@ public class VTOPService extends Service {
                         )
                         .subscribeOn(Schedulers.single())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(new Observer<Object>() {
+                        .subscribe(new Observer<>() {
                             @Override
                             public void onSubscribe(@NonNull Disposable d) {
                             }
@@ -2387,32 +1424,7 @@ public class VTOPService extends Service {
      */
     private void checkDues() {
         updateProgress(null);
-
-        /*
-         *  JSON response format
-         *
-         *  {
-         *      "due_payments": true|false
-         *  }
-         */
-        webView.evaluateJavascript("(function() {" +
-                "var data = 'verifyMenu=true&winImage=' + $('#winImage').val() + '&authorizedID=' + $('#authorizedIDX').val() + '&_csrf=' + csrfValue + '&nocache=@(new Date().getTime())';" +
-                "var response = {};" +
-                "$.ajax({" +
-                "    type: 'POST'," +
-                "    url : 'p2p/Payments'," +
-                "    data : data," +
-                "    async: false," +
-                "    success: function(res) {" +
-                "        if (res.toLowerCase().includes('no payment dues')) {" +
-                "            response.due_payments = false;" +
-                "        } else {" +
-                "            response.due_payments = true;" +
-                "        }" +
-                "    }" +
-                "});" +
-                "return response;" +
-                "})();", responseString -> {
+        webView.evaluateJavascript("hasPaymentDues()", responseString -> {
             try {
                 JSONObject response = new JSONObject(responseString);
                 boolean duePayments = response.getBoolean("due_payments");
