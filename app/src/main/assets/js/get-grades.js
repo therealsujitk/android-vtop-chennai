@@ -53,6 +53,9 @@ function getGrades(semesterId) {
                     course_code: cells[courseCodeIndex].innerText.trim(),
                     grade: cells[gradeIndex].innerText.trim()
                 });
+
+                courseCodeIndex += headings.length - 1;
+                gradeIndex += headings.length - 1;
             }
 
             response.gpa = cells[cells.length - 1].innerText.split(':')[1].trim();
