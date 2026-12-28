@@ -6,16 +6,23 @@ import io.reactivex.rxjava3.core.Single;
 import okhttp3.MultipartBody;
 import okhttp3.ResponseBody;
 import retrofit2.http.Body;
+import retrofit2.http.Field;
+import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Query;
 import tk.therealsuji.vtopchennai.helpers.SettingsRepository;
 
 public interface MoodleApi {
-    @GET(SettingsRepository.MOODLE_LOGIN_PATH +
-            "?service=moodle_mobile_app")
-    Single<ResponseBody> signIn(@Query("username") String username,
-                                @Query("password") String password);
+    @FormUrlEncoded
+    @POST(SettingsRepository.MOODLE_LOGIN_PATH)
+    Single<ResponseBody> signIn(@Field("username") String username,
+                                @Field("password") String password,
+                                @Field("service") String service);
+
+    default Single<ResponseBody> signIn(String username, String password) {
+        return signIn(username, password, "moodle_mobile_app");
+    }
 
     @GET(SettingsRepository.MOODLE_WEBSERVICE_PATH +
             "?wsfunction=core_webservice_get_site_info" +
