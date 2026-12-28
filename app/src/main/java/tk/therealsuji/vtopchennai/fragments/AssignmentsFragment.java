@@ -403,7 +403,7 @@ public class AssignmentsFragment extends Fragment implements SwipeRefreshLayout.
 
         this.moodleApi = new Retrofit.Builder()
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
-                .baseUrl(SettingsRepository.MOODLE_BASE_URL)
+                .baseUrl(SettingsRepository.getMoodleBaseUrl(this.getContext()))
                 .build()
                 .create(MoodleApi.class);
 

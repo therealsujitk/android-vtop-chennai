@@ -18,6 +18,8 @@ import android.util.Base64;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
@@ -57,6 +59,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import tk.therealsuji.vtopchennai.R;
 import tk.therealsuji.vtopchennai.helpers.AppDatabase;
+import tk.therealsuji.vtopchennai.helpers.DebugHelper;
 import tk.therealsuji.vtopchennai.helpers.NotificationHelper;
 import tk.therealsuji.vtopchennai.helpers.SettingsRepository;
 import tk.therealsuji.vtopchennai.interfaces.AttendanceDao;
@@ -183,6 +186,9 @@ public class VTOPService extends Service {
         this.webView.setHorizontalScrollBarEnabled(false);
         this.webView.setVerticalScrollBarEnabled(false);
         this.webView.setWebViewClient(new WebViewClient() {
+
+            private boolean isDebugLogin = false;
+
             @Override
             public void onPageFinished(WebView view, String url) {
 
@@ -213,7 +219,15 @@ public class VTOPService extends Service {
                                     break;
                                 }
 
-                                getCaptchaType();
+                                if (DebugHelper.isDebugLogin(getApplicationContext())) {
+                                    // This variable is required for post login requests
+                                    view.evaluateJavascript("var csrfValue = ''", null);
+                                    this.isDebugLogin = true;
+                                    getSemesters();
+                                } else {
+                                    getCaptchaType();
+                                }
+
                                 pageState = PageState.LOGIN;
                                 break;
                             case "HOME":
@@ -234,11 +248,24 @@ public class VTOPService extends Service {
                     }
                 });
             }
+
+            @Nullable
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+
+                if (!this.isDebugLogin) {
+                    return super.shouldInterceptRequest(view, request);
+                }
+
+                return DebugHelper.interceptRequestsForVTOPDebugLogin(view, request);
+            }
         });
     }
 
     /**
      * Inject a bunch of JavaScript files into the browser to use for extraction.
+     *
+     * @return true if the files were successfully injected, false otherwise
      */
     private boolean injectJavaScriptFiles() {
         try {

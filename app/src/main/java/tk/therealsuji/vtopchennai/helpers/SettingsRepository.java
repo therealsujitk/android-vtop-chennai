@@ -77,7 +77,8 @@ public class SettingsRepository {
     public static final String GITHUB_FEATURE_URL = GITHUB_BASE_URL + "/issues";
     public static final String GITHUB_ISSUE_URL = GITHUB_BASE_URL + "/issues";
 
-    public static final String MOODLE_BASE_URL = "https://lms.vit.ac.in";
+    private static final String MOODLE_BASE_URL = "https://lms.vit.ac.in";
+    private static final String MOODLE_DEBUG_BASE_URL = "https://school.moodledemo.net";
     public static final String MOODLE_LOGIN_PATH = "/login/token.php";
     public static final String MOODLE_UPLOAD_PATH = "/webservice/upload.php";
     public static final String MOODLE_WEBSERVICE_PATH = "/webservice/rest/server.php";
@@ -137,6 +138,14 @@ public class SettingsRepository {
 
     public static boolean isSignedIn(Context context) {
         return getSharedPreferences(context).getBoolean("isVTOPSignedIn", false);
+    }
+
+    public static String getMoodleBaseUrl(Context context) {
+        if (DebugHelper.isDebugLogin(context)) {
+            return MOODLE_DEBUG_BASE_URL;
+        } else {
+            return MOODLE_BASE_URL;
+        }
     }
 
     public static boolean isMoodleSignedIn(Context context) {

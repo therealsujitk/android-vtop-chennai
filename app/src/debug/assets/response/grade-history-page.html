@@ -1,0 +1,2389 @@
+<div id="main-section">
+    <section class="content">
+        <div class="col-md-12">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Student Grade History</h3>
+                </div>
+
+                <div class="box-body">
+                    <form role="form" id="studentGradeView" name="studentGradeView"
+                          method="post" autocomplete="off">
+                        <input type="hidden" name="authorizedID" id="authorizedID"
+                               value="REDACTED"/>
+                        <div class="col-sm-12">
+                            <div>
+                                <div>
+                                    <div class="col-md-12">
+                                        <div align="center" id="fixedTableContainer"
+                                             class="fixedTableContainer">
+                                            <table class="customTable" style="align: center;">
+
+                                                <tr class="tableHeader">
+                                                    <td>Reg.No.</td>
+                                                    <td>Name</td>
+                                                    <td>Programme and Branch</td>
+                                                    <td>Programme Mode</td>
+                                                    <td>Study System</td>
+                                                    <td>Gender</td>
+                                                    <td>YearJoined</td>
+                                                    <td>Edu Status</td>
+                                                    <td>School</td>
+                                                    <td>Campus</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>REDACTED</td>
+
+
+                                                    <td>JOHN DOE</td>
+                                                    <td>B.Tech. - Computer Science and Engineering
+                                                    </td>
+                                                    <td>Regular</td>
+                                                    <td>CBCS</td>
+                                                    <td>MALE</td>
+                                                    <td>2024</td>
+                                                    <td>Admitted</td>
+                                                    <td>SCOPE</td>
+
+                                                    <td>CHN</td>
+                                                </tr>
+
+                                            </table>
+
+                                        </div>
+                                        <br/>
+                                    </div>
+                                    <br/>
+
+                                    <div class="col-md-12">
+                                        <div align="center" id="fixedTableContainer"
+                                             class="fixedTableContainer">
+                                            <table class="customTable" style="align: center;">
+                                                <tr class="tableHeader">
+                                                    <!-- <td colspan="11">Effective Grades <span
+                                                        style="float: right;"
+                                                        th:if="${student.getStudySystem()}=='CAL' or  ${student.getStudySystem()}=='CBCS'"> <a
+                                                            class="btn btn-primary btn-success"
+                                                            th:href="@{'javascript:vtopDownload(\''+'examinations/examGradeView/doDownloadStudentHistory'+'\')'}"><span
+                                                                class="glyphicon glyphicon-download-alt">&nbsp;Download
+                                                                    History</span></a>
+                                                    </span> <span style="float: right;"
+                                                        th:if="${student.getStudySystem()}!='CAL' and ${student.getStudySystem()}!='CBCS'"> <a
+                                                            class="btn btn-primary btn-success"
+                                                            th:href="@{'javascript:vtopDownload(\''+'examinations/examGradeView/doDownloadStudentHistoryNonCAL'+'\')'}"><span
+                                                                class="glyphicon glyphicon-download-alt">&nbsp;Download
+                                                                    History</span></a>
+                                                    </span>
+                                                    </td> -->
+                                                </tr>
+                                                <tr class="tableHeader">
+                                                    <td style="width: 5%;">Sl.No.</td>
+                                                    <td style="width: 8%;">Course Code</td>
+                                                    <td style="width: 34%;">Course Title</td>
+                                                    <td style="width: 5%;">Course Type</td>
+                                                    <td style="width: 5%;">Credits</td>
+                                                    <td style="width: 5%;">Grade</td>
+                                                    <td style="width: 8%;">Exam Month</td>
+                                                    <td style="width: 10%;">Result Declared</td>
+                                                    <td style="width: 10%;">Course Distribution</td>
+                                                    <td style="width: 5%;">Detail View</td>
+                                                </tr>
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE101E
+                                                    </td>
+                                                    <td style="width: 34%;">Computer Programming:
+                                                        Python
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">ETL
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">03-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+                                                        <button type="button" name="action"
+                                                                onclick="javascript:toggleDiv(&#39;BCSE101E&#39;);"
+                                                                class="icon-button">
+																	<span
+                                                                            class="glyphicon glyphicon-menu-down glyphiconDefault"></span>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+                                                <tr class="tableContent" style="display: none;"
+                                                    id="detailsView_BCSE101E">
+                                                    <td colspan="11" align="center">
+                                                        <div align="center">
+                                                            <table class="customTable-level1"
+                                                                   style="align: center; width: 90%">
+                                                                <tr class="tableHeader-level1">
+                                                                    <td style="width: 10%;">Course
+                                                                        Code
+                                                                    </td>
+                                                                    <td style="width: 30%;">Course
+                                                                        Title
+                                                                    </td>
+                                                                    <td style="width: 10%;">Course
+                                                                        Type
+                                                                    </td>
+                                                                    <td style="width: 10%;">
+                                                                        Credits
+                                                                    </td>
+                                                                    <td style="width: 10%;">Grade
+                                                                    </td>
+                                                                    <td style="width: 10%;">Exam
+                                                                        Month
+                                                                    </td>
+                                                                    <td style="width: 10%;">Result
+                                                                        Declared
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE101E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Computer
+                                                                        Programming: Python
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ETL
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">3.0
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">S
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Dec-2024
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        03-Jan-2025
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE101E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Computer
+                                                                        Programming: Python
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ETH
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center"></td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">-
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Dec-2024
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        03-Jan-2025
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE101E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Computer
+                                                                        Programming: Python
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ELA
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center"></td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">-
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Dec-2024
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        03-Jan-2025
+                                                                    </td>
+                                                                </tr>
+
+                                                            </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE101N
+                                                    </td>
+                                                    <td style="width: 34%;">Introduction to
+                                                        Engineering
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">PJT
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        P
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">03-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">NGCR
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BEEE102L
+                                                    </td>
+                                                    <td style="width: 34%;">Basic Electrical and
+                                                        Electronics Engineering
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">04-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        4
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BEEE102P
+                                                    </td>
+                                                    <td style="width: 34%;">Basic Electrical and
+                                                        Electronics Engineering Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">03-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        5
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BENG101L
+                                                    </td>
+                                                    <td style="width: 34%;">Technical English
+                                                        Communication
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        B
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">04-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        6
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BENG101P
+                                                    </td>
+                                                    <td style="width: 34%;">Technical English
+                                                        Communication Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">03-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        7
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BMAT101L
+                                                    </td>
+                                                    <td style="width: 34%;">Calculus</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">04-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        8
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BMAT101P
+                                                    </td>
+                                                    <td style="width: 34%;">Calculus Lab</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">03-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        9
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BPHY101L
+                                                    </td>
+                                                    <td style="width: 34%;">Engineering Physics</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        B
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">04-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        10
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BPHY101P
+                                                    </td>
+                                                    <td style="width: 34%;">Engineering Physics
+                                                        Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">03-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        11
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BSTS201P
+                                                    </td>
+                                                    <td style="width: 34%;">Qualitative Skills
+                                                        Practice I
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">SS
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.5
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Dec-2024
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">03-Jan-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        12
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCHY101L
+                                                    </td>
+                                                    <td style="width: 34%;">Engineering Chemistry
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jun-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        13
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCHY101P
+                                                    </td>
+                                                    <td style="width: 34%;">Engineering Chemistry
+                                                        Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">20-May-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        14
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE102L
+                                                    </td>
+                                                    <td style="width: 34%;">Structured and
+                                                        Object-Oriented Programming
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jun-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        15
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE102P
+                                                    </td>
+                                                    <td style="width: 34%;">Structured and
+                                                        Object-Oriented Programming Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">20-May-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        16
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BECE102L
+                                                    </td>
+                                                    <td style="width: 34%;">Digital Systems Design
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jun-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DLES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        17
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BECE102P
+                                                    </td>
+                                                    <td style="width: 34%;">Digital Systems Design
+                                                        Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">20-May-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DLES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        18
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BENG102P
+                                                    </td>
+                                                    <td style="width: 34%;">Technical Report
+                                                        Writing
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">20-May-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        19
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BHUM101N
+                                                    </td>
+                                                    <td style="width: 34%;">Ethics and Values</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">OC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        P
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">20-May-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">NGCR
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        20
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BMAT102L
+                                                    </td>
+                                                    <td style="width: 34%;">Differential Equations
+                                                        and Transforms
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        4.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jun-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        21
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BSTS101P
+                                                    </td>
+                                                    <td style="width: 34%;">Quantitative Skills
+                                                        Practice I
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">SS
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.5
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">20-May-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        22
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCHY102N
+                                                    </td>
+                                                    <td style="width: 34%;">Environmental Sciences
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">OC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        P
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">18-Dec-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">NGCR
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        23
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE103E
+                                                    </td>
+                                                    <td style="width: 34%;">Computer Programming:
+                                                        Java
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">ETL
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+                                                        <button type="button" name="action"
+                                                                onclick="javascript:toggleDiv(&#39;BCSE103E&#39;);"
+                                                                class="icon-button">
+																	<span
+                                                                            class="glyphicon glyphicon-menu-down glyphiconDefault"></span>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+                                                <tr class="tableContent" style="display: none;"
+                                                    id="detailsView_BCSE103E">
+                                                    <td colspan="11" align="center">
+                                                        <div align="center">
+                                                            <table class="customTable-level1"
+                                                                   style="align: center; width: 90%">
+                                                                <tr class="tableHeader-level1">
+                                                                    <td style="width: 10%;">Course
+                                                                        Code
+                                                                    </td>
+                                                                    <td style="width: 30%;">Course
+                                                                        Title
+                                                                    </td>
+                                                                    <td style="width: 10%;">Course
+                                                                        Type
+                                                                    </td>
+                                                                    <td style="width: 10%;">
+                                                                        Credits
+                                                                    </td>
+                                                                    <td style="width: 10%;">Grade
+                                                                    </td>
+                                                                    <td style="width: 10%;">Exam
+                                                                        Month
+                                                                    </td>
+                                                                    <td style="width: 10%;">Result
+                                                                        Declared
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE103E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Computer
+                                                                        Programming: Java
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ETL
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">3.0
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">S
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Nov-2025
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        02-Jan-2026
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE103E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Computer
+                                                                        Programming: Java
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ETH
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center"></td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">-
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Nov-2025
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        02-Jan-2026
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE103E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Computer
+                                                                        Programming: Java
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ELA
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center"></td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">-
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Nov-2025
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        02-Jan-2026
+                                                                    </td>
+                                                                </tr>
+
+                                                            </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        24
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE202L
+                                                    </td>
+                                                    <td style="width: 34%;">Data Structures and
+                                                        Algorithms
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        25
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE202P
+                                                    </td>
+                                                    <td style="width: 34%;">Data Structures and
+                                                        Algorithms Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">15-Dec-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        26
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE303L
+                                                    </td>
+                                                    <td style="width: 34%;">Operating Systems</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        27
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE303P
+                                                    </td>
+                                                    <td style="width: 34%;">Operating Systems Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">15-Dec-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        28
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE304L
+                                                    </td>
+                                                    <td style="width: 34%;">Theory of Computation
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        29
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BECE204L
+                                                    </td>
+                                                    <td style="width: 34%;">Microprocessors and
+                                                        Microcontrollers
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DLES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        30
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BECE204P
+                                                    </td>
+                                                    <td style="width: 34%;">Microprocessors and
+                                                        Microcontrollers Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">15-Dec-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DLES
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        31
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BFRE101L
+                                                    </td>
+                                                    <td style="width: 34%;">French I</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        B
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        32
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BMAT201L
+                                                    </td>
+                                                    <td style="width: 34%;">Complex Variables and
+                                                        Linear Algebra
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        4.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        33
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BSTS202P
+                                                    </td>
+                                                    <td style="width: 34%;">Qualitative Skills
+                                                        Practice II
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">SS
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.5
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        B
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">15-Dec-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        34
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">CFOC575M
+                                                    </td>
+                                                    <td style="width: 34%;">Wildlife Ecology</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">OC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Nov-2025
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">06-Jan-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">OE
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        35
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">ACXC109N
+                                                    </td>
+                                                    <td style="width: 34%;">Skills in Competitive
+                                                        Coding
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">ECA
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        P
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">NGCR
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        36
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE203E
+                                                    </td>
+                                                    <td style="width: 34%;">Web Programming</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">ETL
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">02-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+                                                        <button type="button" name="action"
+                                                                onclick="javascript:toggleDiv(&#39;BCSE203E&#39;);"
+                                                                class="icon-button">
+																	<span
+                                                                            class="glyphicon glyphicon-menu-down glyphiconDefault"></span>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+                                                <tr class="tableContent" style="display: none;"
+                                                    id="detailsView_BCSE203E">
+                                                    <td colspan="11" align="center">
+                                                        <div align="center">
+                                                            <table class="customTable-level1"
+                                                                   style="align: center; width: 90%">
+                                                                <tr class="tableHeader-level1">
+                                                                    <td style="width: 10%;">Course
+                                                                        Code
+                                                                    </td>
+                                                                    <td style="width: 30%;">Course
+                                                                        Title
+                                                                    </td>
+                                                                    <td style="width: 10%;">Course
+                                                                        Type
+                                                                    </td>
+                                                                    <td style="width: 10%;">
+                                                                        Credits
+                                                                    </td>
+                                                                    <td style="width: 10%;">Grade
+                                                                    </td>
+                                                                    <td style="width: 10%;">Exam
+                                                                        Month
+                                                                    </td>
+                                                                    <td style="width: 10%;">Result
+                                                                        Declared
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE203E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Web
+                                                                        Programming
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ETL
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">3.0
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">A
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Apr-2026
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        02-Jun-2026
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE203E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Web
+                                                                        Programming
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ETH
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center"></td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">-
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Apr-2026
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        02-Jun-2026
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr class="tableContent-level1">
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        BCSE203E
+                                                                    </td>
+                                                                    <td style="width: 10%;">Web
+                                                                        Programming
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">ELA
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center"></td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">-
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        Apr-2026
+                                                                    </td>
+                                                                    <td style="width: 10%;"
+                                                                        class="textAlign-center">
+                                                                        02-Jun-2026
+                                                                    </td>
+                                                                </tr>
+
+                                                            </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        37
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE205L
+                                                    </td>
+                                                    <td style="width: 34%;">Computer Architecture
+                                                        and Organization
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">05-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        38
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE206L
+                                                    </td>
+                                                    <td style="width: 34%;">Foundations of Data
+                                                        Science
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        C
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">05-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DE
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        39
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE302L
+                                                    </td>
+                                                    <td style="width: 34%;">Database Systems</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">05-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        40
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE302P
+                                                    </td>
+                                                    <td style="width: 34%;">Database Systems Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">12-May-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        41
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE308L
+                                                    </td>
+                                                    <td style="width: 34%;">Computer Networks</td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">05-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        42
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BCSE308P
+                                                    </td>
+                                                    <td style="width: 34%;">Computer Networks Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">12-May-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">DC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        43
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BMAT202L
+                                                    </td>
+                                                    <td style="width: 34%;">Probability and
+                                                        Statistics
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">TH
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">05-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        44
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BMAT202P
+                                                    </td>
+                                                    <td style="width: 34%;">Probability and
+                                                        Statistics Lab
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">LO
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">12-May-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCBSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        45
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BSSC101N
+                                                    </td>
+                                                    <td style="width: 34%;">Essence of Traditional
+                                                        Knowledge
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">OC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        2.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        P
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">15-May-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">NGCR
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        46
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">BSTS102P
+                                                    </td>
+                                                    <td style="width: 34%;">Quantitative Skills
+                                                        Practice II
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">SS
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        1.5
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        A
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">12-May-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">FCHSSM
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                                <tr class="tableContent">
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        47
+                                                    </td>
+                                                    <td style="width: 8%;"
+                                                        class="textAlign-center">CFOC692M
+                                                    </td>
+                                                    <td style="width: 34%;">Education for
+                                                        Sustainable Development
+                                                    </td>
+                                                    <td style="width: 5%;"
+                                                        class="textAlign-center">OC
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        3.0
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        S
+                                                    </td>
+                                                    <td style="width: 8%;" class="textAlign-center">
+                                                        Apr-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">09-Jun-2026
+                                                    </td>
+                                                    <td style="width: 10%;"
+                                                        class="textAlign-center">OE
+                                                    </td>
+                                                    <td style="width: 5%;" class="textAlign-center">
+                                                        <!--  <a th:href="'javascript:toggleDiv(\''+ ${stdHistory.courseCatalogCode} + '\');'"
+                                                         style="background-color: #ccc; padding: 5px 10px;">Show / Hide</a> -->
+
+                                                    </td>
+                                                </tr>
+                                                <!-- </th:block>-->
+
+
+                                            </table>
+                                        </div>
+                                        <br/>
+                                        <div id="legend" style="color: red;">
+                                            <ul>
+                                                <li><span
+                                                        style="font-weight: bold; text-decoration: underline;">N1
+													</span>: Student fails to clear one or more
+                                                    components of a course
+                                                </li>
+                                                <li><span
+                                                        style="font-weight: bold; text-decoration: underline;">N2
+													</span>: Student who has been debarred due to
+                                                    lack of attendance
+                                                </li>
+                                                <li><span
+                                                        style="font-weight: bold; text-decoration: underline;">N3
+													</span>: Student who has been absent in the
+                                                    Final Assessment Test
+                                                </li>
+                                                <li><span
+                                                        style="font-weight: bold; text-decoration: underline;">N4
+													</span>: Student debarred in Final Assessment
+                                                    Test due to
+                                                    indiscipline/malpractice
+                                                </li>
+                                            </ul>
+                                        </div>
+
+
+                                        <!--Course Category Change History Update Jai 15-07-2026 -->
+                                        <br/>
+
+
+                                        <br/>
+
+
+                                        <div align="center"
+                                             id="fixedTableContainer" class="fixedTableContainer">
+                                            <table class="customTable" style="align: center;">
+                                                <tr class="tableHeader">
+                                                    <td colspan="3">Curriculum Details</td>
+                                                </tr>
+                                                <tr class="tableHeader">
+                                                    <td>Curriculum Distribution Type</td>
+                                                    <td>Credits Required</td>
+                                                    <td>Credits Earned</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Foundation Core - Basic Sciences and
+                                                        Mathematics
+                                                    </td>
+                                                    <td>24.0</td>
+                                                    <td style="color:green;font-weight:bold;">24.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Foundation Core - Basic Engineering
+                                                        Sciences
+                                                    </td>
+                                                    <td>14.0</td>
+                                                    <td style="color:green;font-weight:bold;">14.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Foundation Core - Humanities, Social
+                                                        Sciences and Management
+                                                    </td>
+                                                    <td>15.0</td>
+                                                    <td style="color:red;font-weight:bold;">12.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Discipline-linked Engineering Sciences</td>
+                                                    <td>12.0</td>
+                                                    <td style="color:red;font-weight:bold;">8.0</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Discipline Core</td>
+                                                    <td>47.0</td>
+                                                    <td style="color:red;font-weight:bold;">25.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Discipline Elective</td>
+                                                    <td>15.0</td>
+                                                    <td style="color:red;font-weight:bold;">3.0</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Projects and Internship</td>
+                                                    <td>9.0</td>
+                                                    <td style="color:red;font-weight:bold;">0.0</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Open Elective</td>
+                                                    <td>15.0</td>
+                                                    <td style="color:red;font-weight:bold;">6.0</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Non-graded Core Requirement</td>
+                                                    <td>11.0</td>
+                                                    <td style="color:red;font-weight:bold;">9.0</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Bridge Course</td>
+                                                    <td>0.0</td>
+                                                    <td style="color:green;font-weight:bold;">0.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Multidisciplinary Electives</td>
+                                                    <td>0.0</td>
+                                                    <td style="color:green;font-weight:bold;">0.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="fixedContent tableContent">
+                                                    <td>Total Credits</td>
+                                                    <td>151.0</td>
+                                                    <td style="color:red;font-weight:bold;">101.0
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        <br/>
+
+                                        <div align="center"
+                                             id="fixedTableContainer" class="fixedTableContainer">
+                                            <table class="customTable" style="align: center;">
+                                                <tr class="tableHeader">
+                                                    <td colspan="4">Basket Details</td>
+                                                </tr>
+                                                <tr class="tableHeader">
+                                                    <td>Basket Title</td>
+                                                    <td>Distribution Type</td>
+                                                    <td>Credits Required</td>
+                                                    <td>Credits Earned</td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Foreign Language</td>
+                                                    <td>FCHSSM</td>
+                                                    <td>2.0</td>
+                                                    <td style="color:green;font-weight:bold;">2.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>Extra curricular activities</td>
+                                                    <td>NGCR</td>
+                                                    <td>2.0</td>
+                                                    <td style="color:green;font-weight:bold;">2.0
+                                                    </td>
+                                                </tr>
+                                                <tr class="tableContent">
+                                                    <td>HSM Elective</td>
+                                                    <td>FCHSSM</td>
+                                                    <td>3.0</td>
+                                                    <td style="color:red;font-weight:bold;">0.0</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+
+                                        <br/>
+                                        <div>
+                                            <div class=" col-md-12">
+                                                <div class="box  col-md-12"
+                                                     style="border-bottom: 1px solid orange; border-left: 1px solid orange; border-right: 1px solid orange;border-top: 3px solid orange;">
+                                                    <div class="box-header ">
+                                                        <h3 class="box-title"
+                                                            style="font-weight: bold;">CGPA
+                                                            Details</h3>
+                                                    </div>
+                                                    <div class="box-body table-responsive ">
+                                                        <table class="table table-hover table-bordered"
+                                                               style="border-bottom-color: #b1dfff; border-left-color: #b1dfff; border-right-color: #b1dfff;">
+                                                            <thead style="background-color: #626D71">
+                                                            <tr
+                                                                    style="color: #fff; font-weight: bold; white-space: nowrap;background-color:orange; ">
+                                                                <td>Credits Registered</td>
+                                                                <td>Credits Earned</td>
+                                                                <td>CGPA</td>
+                                                                <td>S Grades</td>
+                                                                <td>A Grades</td>
+                                                                <td>B Grades</td>
+                                                                <td>C Grades</td>
+                                                                <td>D Grades</td>
+                                                                <td>E Grades</td>
+                                                                <td>F Grades</td>
+                                                                <td>N Grades</td>
+
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody>
+
+                                                            <tr style="font-weight: bold;">
+                                                                <td>101.0</td>
+                                                                <td>101.0</td>
+                                                                <td>9.10</td>
+                                                                <td>13</td>
+                                                                <td>24</td>
+                                                                <td>4</td>
+                                                                <td>1</td>
+                                                                <td>0</td>
+                                                                <td>0</td>
+                                                                <td>0</td>
+                                                                <td>0</td>
+
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <br/>
+                                        <br/>
+
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

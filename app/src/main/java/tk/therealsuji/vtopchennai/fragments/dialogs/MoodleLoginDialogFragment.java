@@ -126,7 +126,7 @@ public class MoodleLoginDialogFragment extends DialogFragment {
 
         this.moodleApi = new Retrofit.Builder()
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
-                .baseUrl(SettingsRepository.MOODLE_BASE_URL)
+                .baseUrl(SettingsRepository.getMoodleBaseUrl(this.getContext()))
                 .build()
                 .create(MoodleApi.class);
 

@@ -25,7 +25,7 @@ function getName() {
                     const key = cells[i].innerText.toLowerCase();
 
                     if (key.includes('student') && key.includes('name')) {
-                        response.name = cells[++i].innerHTML;
+                        response.name = cells[++i].innerHTML.trim();
                         break;
                     }
                 }

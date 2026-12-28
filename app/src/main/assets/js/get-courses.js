@@ -28,7 +28,7 @@ function getCourses(semesterId) {
             let courseIndex, creditsIndex, slotVenueIndex, facultyIndex;
 
             for (let i = 0; i < headings.length; ++i) {
-                const heading = headings[i].innerText.toLowerCase();
+                const heading = headings[i].innerText.toLowerCase().trim();
                 if (heading === 'course') {
                     courseIndex = i;
                 } else if (heading === 'l t p j c') {

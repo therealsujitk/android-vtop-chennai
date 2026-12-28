@@ -1,0 +1,211 @@
+<section class="content">
+    <div class="col-process-flow page-responsive"
+         style="padding-right: 10px; padding-left: 10px; padding-top: 10px"
+         id="main-section">
+        <div class="box box-solid box box-info">
+            <div class="box-header with-border">
+                <br/>
+                <h3 class="box-title  box-info" align="center">
+                    <b>ONLINE PAYMENT</b>
+                </h3>
+
+                <div class="form-group col-sm-12 row mb-3">
+
+
+                </div>
+                <!-- /.box-header -->
+                <!-- form start -->
+
+                <form id="tutPayForm" class="form-horizontal" autocomplete="off">
+                    <input type="hidden" name="_csrf"
+                           value="REDACTED"/> <input type="hidden"
+                                                     name="authorizedID" id="authorizedID"
+                                                     value="REDACTED"/>
+
+                    <div class="box-body">
+
+                        <div>
+
+                            <div class="col-12"></div>
+
+
+                            <div class="visible-lg col-sm-12 col-sm-offset-1 "
+                                 style="height: 150px; overflow: auto;">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-3" align="right">
+                                            <b>REGISTER NUMBER </b>
+                                        </div>
+                                        <div class="col-3 text text-primary">
+                                            <b>: REDACTED</b>
+                                        </div>
+                                        <div class="col-3" align="right">
+                                            <b>STUDENT NAME </b>
+                                        </div>
+                                        <div class="col-3 text text-primary">
+                                            <b>: JOHN DOE</b>
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-3" align="right">
+                                            <b>PROGRAMME </b>
+                                        </div>
+                                        <div class="col-3 text text-primary">
+                                            <b>: B.Tech. Computer Science and Engineering</b>
+                                        </div>
+                                        <div class="col-3" align="right">
+                                            <b>CAMPUS </b>
+                                        </div>
+                                        <div class="col-3 text text-primary">
+                                            <b>: CHENNAI</b>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row-md-6 text-center"
+                                 style="font-size: 20px; text-align: right; font-weight: Bold; color: red;">
+                                <strong></strong> <strong></strong>
+                            </div>
+
+                            <div id="neftview">
+                                <div id="modalNeftView">
+                                    <div class="modal fade modal-md" id="myModalNeft"
+                                         tabindex="-1" aria-labelledby="myModalLabel"
+                                         data-backdrop="static" data-bs-backdrop="false"
+                                         data-keyboard="false" aria-hidden="true">
+                                        <div class="modal-dialog modal-md"
+                                             style="max-width: 60%; margin-top: 80px;">
+                                            <div class="modal-content">
+                                                <input type="hidden" name="neftInvoiceNumber"
+                                                       id="neftInvoiceNumber" value=""/>
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title fw-bold">Challan
+                                                        Payment</h4>
+                                                    <button type="button" class="btn-close"
+                                                            data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+
+
+                                                    <table
+                                                            class="table table-bordered table-responsive table-hover">
+                                                        <tr class="table-primary" align="center">
+                                                            <td class="" style="font-weight: bold;">
+                                                                Invoice
+                                                                Number
+                                                            </td>
+                                                            <td class="" style="font-weight: bold;">
+                                                                Amount
+                                                            </td>
+                                                        </tr>
+                                                        <tr align="center">
+                                                            <td></td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </table>
+
+                                                    <div class="form-group">
+                                                        <h4 style="color: red; font-weight: bold;">
+                                                            Instructions:</h4>
+                                                    </div>
+                                                    <p style="color: black;">
+                                                        Students who are availing an <b>educational
+                                                        loan</b>
+                                                        through a bank or financial institution can
+                                                        use the <b>Challan
+                                                        Mode of Payment</b> to facilitate fee
+                                                        remittance.
+                                                    <ul style="color: black;">
+                                                        <li>Once this option is selected, a <b>challan
+                                                            is generated instantly</b>, and a
+                                                            download icon will be
+                                                            available to download the challan.
+                                                        </li>
+                                                        <li>The challan can be submitted to the bank
+                                                            or
+                                                            financial institution of your choice to
+                                                            process the
+                                                            payment.
+                                                        </li>
+                                                        <li>The bank/financial institution must
+                                                            transfer the
+                                                            amount to the <b>bank account number and
+                                                                IFSC code</b>
+                                                            mentioned in the challan.
+                                                        </li>
+                                                        <li>Upon successful payment, the <b>receipt
+                                                            will
+                                                            be generated automatically</b> in the
+                                                            students VTOP login
+                                                        </li>
+                                                    </ul>
+                                                    </p>
+                                                    <div class="form-group text-center">
+                                                        <input type="checkbox"
+                                                               id="instructionValidation"
+                                                               name="instructionValidation"
+                                                               value="YES"><b
+                                                            style="color: red;"> I have read and
+                                                        agree to the
+                                                        above payment instructions. </b>
+                                                    </div>
+
+                                                    <div class="form-group text-center">
+                                                        <button type="button"
+                                                                class="btn btn-success"
+                                                                onclick="getNeftData()">Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="visible-lg col-sm-12 col-sm-offset-0">
+                                <div style="overflow: auto;">
+										<span class="col-sm-offset-3"
+                                              style="font-weight: bold; font-size: large; text-align: center;"><font
+                                                color=green align=center>There is no payment dues in your account!</span>
+
+                                </div>
+                                <!-- <span th:text="${msg}"></span> -->
+
+
+                                <!--------------------------- Alumni Payment ---------------------- -->
+                                <div class="text-center"
+                                     style="font-size: 15px; text-align: right; font-weight: Bold; color: red;">
+                                    <strong></strong>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <br/>
+
+                <div class="alert alert-info " role="alert"
+                     style="font-weight: bold;">
+                    Note:
+                    <ul>
+                        <li><span style="color: maroon; font-weight: bold;">
+									Click 'Pay Now' button to make fee adjustment using Wallet (if
+									any amount available in it), view the balance amount to be paid
+									and proceed payment <br> If the receipt is not generated
+									and the money gets deducted from your account, check VTOP after
+									1 hour from the time of payment. <br> If receipt is not
+									generated even after 1 hour, check with your bank. Don't pay
+									for the second time within 1 hour duration.
+							</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form id="homePageForm" action="/vtop/content"></form>
+</section>

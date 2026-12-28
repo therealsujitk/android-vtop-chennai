@@ -1,0 +1,55 @@
+<div id="main-section">
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 WhiteBackground">
+                <div class="card mt-2 mb-5 primaryFontStyle">
+
+                    <div class="card-header primaryBorderTop">
+                        <strong class="fw-bold h3">Time Table</strong>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form class="row col-12 mx-auto" id="studentTimeTable"
+                              name="studentTimeTable"
+                              method="post" autocomplete="off">
+
+                            <input type="hidden" name="_csrf" value="REDACTED"/>
+                            <input type="hidden" name="authorizedID" id="authorizedID"
+                                   value="REDACTED"/>
+
+                            <div class="form-group col-sm-12 row">
+                                <div class="form-group col-md-2 text-end">
+                                    <label class="form-label fw-bold">Semester</label>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <select class="form-select" name="semesterSubId"
+                                            id="semesterSubId"
+                                            onchange="processViewTimeTable();">
+                                        <option value="" selected="selected">--Choose Semester--
+                                        </option>
+                                        <option value="CH20262705">Winter Semester 2026-27</option>
+                                        <option value="CH20252605">Winter Semester 2025-26</option>
+                                        <option value="CH20252601">Fall Semester 2025-26</option>
+                                        <option value="CH20242505">Winter Semester 2024-25</option>
+                                        <option value="CH20242501">Fall Semester 2024-25</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <span class="text-danger">* Only Registered Semester</span>
+                                </div>
+                            </div>
+                        </form>
+                        <br/>
+
+                        <div class="form-group" id="loadMyFragment">
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
