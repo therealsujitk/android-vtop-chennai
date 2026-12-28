@@ -22,10 +22,6 @@ public class DebugHelper {
      */
     public static boolean isDebugLogin(Context context) {
 
-        if (!BuildConfig.DEBUG) {
-            return false;
-        }
-
         String debugUsername = "20BCE1198";
         String debugPassword = "password";
 
@@ -49,10 +45,6 @@ public class DebugHelper {
      * @return The mocked response
      */
     public static WebResourceResponse interceptRequestsForVTOPDebugLogin(WebView webView, WebResourceRequest request) {
-
-        if (!BuildConfig.DEBUG) {
-            return null;
-        }
 
         Function<String, WebResourceResponse> handleResponse = asset -> {
             AssetManager assetManager = webView.getContext().getAssets();

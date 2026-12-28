@@ -45,13 +45,13 @@
         <activity
             android:name=".activities.MainActivity"
             android:configChanges="orientation|screenSize"
+            android:exported="true"
             android:theme="@style/Theme.VTOP"
-            android:windowSoftInputMode="adjustPan"
-            android:exported="true" />
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activities.WebViewActivity"
-            android:theme="@style/Theme.VTOP"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.VTOP" />
 
         <service
             android:name=".services.VTOPService"

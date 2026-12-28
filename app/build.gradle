@@ -6,6 +6,12 @@ plugins {
 }
 
 android {
+    sourceSets {
+        release {
+            assets.srcDirs += ['src/debug/assets']
+        }
+    }
+
     defaultConfig {
         applicationId "tk.therealsuji.vtopchennai"
         javaCompileOptions {
