@@ -330,7 +330,6 @@ public class VTOPService extends Service {
     private void destroyWebView() {
         this.webView.onPause();
         this.webView.removeAllViews();
-        this.webView.pauseTimers();
 
         ViewGroup webViewParent = (ViewGroup) webView.getParent();
         if (webViewParent != null) {
